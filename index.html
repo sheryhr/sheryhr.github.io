@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HR Tracker</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F1EFEC;--card:#fff;--ink:#16151A;--soft:#68645F;--line:#E2DED9;--high:#ECE9E5;--acc:#7A1F3D;--tint:#F6E7EB;--sh:0 1px 2px #1f1a140a,0 8px 24px #1f1a140d}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;overflow-x:clip}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;text-align:start}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;line-height:36px;font-weight:400;letter-spacing:-.03em}
+h2{font-size:22px;line-height:28px;font-weight:400;letter-spacing:-.02em}
+small{font-size:14px;line-height:20px;color:var(--soft);letter-spacing:0;display:block}
+svg.i{width:24px;height:24px;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+#app{padding:0 24px 104px;max-width:1440px;margin:auto}
+.bar{display:grid;grid-template-columns:1fr minmax(0,680px) 1fr;gap:16px;align-items:center;padding:12px 0}
+.brand{display:flex;gap:12px;align-items:center;font-size:22px;letter-spacing:-.03em}
+.brand span{background:var(--ink);color:#fff;border-radius:12px;padding:8px;display:flex}
+.search{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:99px;height:56px;padding:0 8px 0 20px;box-shadow:var(--sh)}
+.search:focus-within{outline:2px solid var(--ink)}
+.search input{flex:1;border:0;background:none;outline:0;height:100%;font-size:16px}
+.search input::-webkit-search-cancel-button{display:none}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.sync{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}
+.sync .i{width:20px;height:20px}.sync.bad{color:var(--acc);font-weight:500}
+.round{width:44px;height:44px;border-radius:99px;background:var(--card);display:grid;place-items:center;flex:none}
+.search .round{background:none}
+.head{display:flex;align-items:center;gap:16px;margin:8px 0 24px}.head>div{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.tile{background:var(--card);border-radius:28px;padding:18px 20px;box-shadow:var(--sh);display:grid;grid-template-columns:1fr auto;gap:6px;font-weight:500;align-items:start}
+.tile[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.tile b{grid-column:1/-1;font-weight:500}.tile .i{color:var(--soft)}.tile.soon .i{color:var(--acc)}
+.dark{color:#fff;background:radial-gradient(60% 90% at 30% 20%,#3e4b47cc,#3e4b4700),radial-gradient(60% 90% at 78% 0,#6a727bbf,#6a727b00),radial-gradient(60% 80% at 100% 90%,#3b4456cc,#3b445600),#232A2A}
+.dark .i{color:#fff!important}.dark small{color:#D5D8D7}
+.dots{height:36px;display:block}
+.cols{display:grid;gap:24px;align-items:start}
+.cols.two{grid-template-columns:minmax(0,1fr) 400px}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--sh)}
+.pad{padding:24px}
+.lh{display:flex;align-items:center;gap:8px;padding:20px 24px 12px;flex-wrap:wrap}.lh h2{flex:1 1 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;color:var(--soft);background:var(--card);cursor:pointer}
+.chip .i{display:none;width:18px;height:18px}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip:has(input:checked),.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:has(input:checked) .i,.chip[aria-pressed=true] .i{display:block}
+.chip:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.lh .chip{min-height:36px;padding:0 14px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:500;border:1px solid var(--line);background:var(--card)}
+.btn .i{width:20px;height:20px}.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}.btn.ink{background:var(--ink);border-color:var(--ink);color:#fff}.btn.plain{border:0;padding:0 8px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:default}
+.row,.th{display:grid;grid-template-columns:minmax(0,1fr) 120px 190px 190px;gap:16px;align-items:center;padding:0 24px;width:100%}
+.two .row,.two .th{grid-template-columns:minmax(0,1fr) 100px 165px 165px}
+.th{font-size:14px;color:var(--soft);padding-bottom:4px}
+.row{min-height:72px;padding-block:10px;border-bottom:1px solid var(--line)}
+.rows .row:last-child{border-bottom:0}
+.row:hover{background:#faf9f7}.row.on{background:var(--high)}
+.who{display:flex;align-items:center;gap:16px;font-weight:500;overflow-wrap:anywhere}
+.av{width:40px;height:40px;border-radius:99px;background:var(--high);display:grid;place-items:center;font-weight:500;flex:none}.on .av{background:#fff}
+.cell{font-size:14px;line-height:20px}.cell .pill{margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;line-height:18px;color:var(--soft);white-space:nowrap;width:max-content}
+.pill .i{width:16px;height:16px}
+.pill.bad,.pill.soon,.pill.miss{padding:3px 10px 3px 7px;border-radius:99px;font-weight:500}
+.pill.bad{background:var(--acc);color:#fff}.pill.soon{background:var(--tint);color:var(--acc)}.pill.miss{background:var(--high);color:var(--ink)}
+.m{display:none}
+.empty{padding:40px 24px;text-align:center;display:grid;gap:16px;justify-items:center}
+.fab{position:fixed;right:max(24px,calc(50vw - 696px));bottom:24px;box-shadow:0 8px 20px #7a1f3d47;min-height:56px;z-index:3}
+.side{position:sticky;top:16px;display:grid;gap:16px}
+.side .top{display:flex;align-items:center;gap:16px}.side .top h2{flex:1;overflow-wrap:anywhere}
+.doc{display:flex;gap:16px;border:1px solid var(--line);border-radius:20px;padding:16px}.doc:not(.dark){background:var(--card)}.doc .i{color:var(--soft)}
+.doc.dark{border-color:#232A2A}.doc p{font-size:22px;line-height:28px;letter-spacing:-.02em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{background:#F4F2EF;border-radius:20px;padding:16px;font-size:14px;line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px}
+.form .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;padding-top:16px}
+.f{display:block;border:0;margin:0;padding:0}
+.f>label,.f>legend,.lab{display:block;font-size:14px;line-height:20px;font-weight:500;color:var(--soft);margin-bottom:8px;padding:0}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:16px;background:#fff;min-height:52px;position:relative}
+.in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.in>input:first-child,.in select{flex:1;border:0;background:none;outline:0;padding:0 16px;height:50px;width:100%;font-size:16px}
+.in input::placeholder{color:#8A847C}
+.cal{width:48px;height:48px;display:grid;place-items:center;color:var(--soft);position:relative;overflow:hidden}
+.cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.cal input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.err{color:var(--acc);font-size:14px;line-height:20px;margin-top:6px}.err button{text-decoration:underline;font-weight:500}
+.bad .in{border-color:var(--acc)}
+.tog{display:flex;align-items:center;gap:16px;min-height:44px;cursor:pointer;font-weight:500}.tog span{flex:1}.tog small{font-weight:400}
+.tog input{appearance:none;width:52px;height:32px;border-radius:99px;background:#d4cfc8;margin:0;position:relative;flex:none;cursor:pointer}
+.tog input::after{content:"";position:absolute;width:24px;height:24px;border-radius:99px;background:#fff;top:4px;left:4px;transition:left .15s}
+.tog input:checked{background:var(--acc)}.tog input:checked::after{left:24px}
+.stack{display:grid;gap:24px}
+#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:20px;padding:6px 8px 6px 20px;display:flex;align-items:center;gap:8px;min-height:52px;width:max-content;max-width:calc(100vw - 32px);z-index:20;box-shadow:0 8px 30px #0003}
+#toast button{font-weight:600;padding:0 14px;min-height:44px;white-space:nowrap}#toast span{padding-right:8px}
+dialog{border:0;border-radius:28px;padding:24px;width:min(400px,calc(100vw - 32px));color:inherit;box-shadow:0 20px 60px #0003}dialog::backdrop{background:#16151a73}
+dialog h2{margin-bottom:8px}dialog .pair{margin-top:24px}
+.load{height:72px;border-bottom:1px solid var(--line);background:linear-gradient(var(--high),var(--high)) 24px 50%/40px 40px no-repeat,linear-gradient(var(--high),var(--high)) 80px 50%/160px 14px no-repeat}
+.drop{border:2px dashed var(--line);border-radius:28px;padding:48px 24px;text-align:center;display:grid;gap:12px;justify-items:center;position:relative;background:var(--card)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop:has(:focus-visible){outline:2px solid var(--acc)}
+.phone{display:none}
+@media(max-width:1100px){.cols.two .row,.cols.two .th{grid-template-columns:minmax(0,1fr) 150px 150px}.two .med{display:none}.cols.two{grid-template-columns:minmax(0,1fr) 340px}.sync span{display:none}.brand b{display:none}.bar{grid-template-columns:auto minmax(0,1fr) auto}}
+@media(max-width:800px){
+#app{padding:0 16px 96px}.brand,.bar .right{display:none}.phone{display:grid}div.phone{display:flex}.btn.phone{display:inline-flex}.bar .right:has(.bad){display:flex;justify-content:center;padding-top:12px}.bar .right .round{display:none}.sync.bad span{display:inline}
+.bar{display:block;padding:16px 0 12px}.sub .bar{display:none}
+.head{margin:4px 0 16px;gap:12px}.sub .head{padding-top:12px}.home .head{padding:0 8px}
+h1{font-size:24px;line-height:32px}.sub h1{font-size:22px}.sub .head small{display:none}
+.home .head .btn{display:none}
+.tiles{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;row-gap:16px}.tile{padding:18px 16px}
+.cols,.cols.two{grid-template-columns:minmax(0,1fr);gap:16px}
+.d,.th{display:none!important}.m{display:block}
+.lh{padding:14px 16px 8px}.lh .chips{display:none}.lh h2{font-size:18px;font-weight:500}
+.row,.cols.two .row{grid-template-columns:minmax(0,1fr) auto;padding:10px 16px;gap:8px;border:0}
+.who{gap:14px}.fab{right:16px;bottom:20px}
+.home .side,.home .cols .side{position:fixed;inset:0;border-radius:0;z-index:10;overflow:auto;padding:16px;align-content:start}
+.home .side.sheet{inset:auto 0 0;border-radius:28px 28px 0 0;max-height:88dvh;padding:20px 20px 28px;box-shadow:0 0 0 100vmax #16151a73}
+.form{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}.form .act{padding:0}.form .act .btn{flex:1 1 100%;min-height:56px}.form .act .cancel{display:none}
+.form .act .btn.del{border:0}
+.map{grid-template-columns:1fr 1fr!important;column-gap:12px!important}
+.prev{display:none!important}#toast{bottom:92px}.sub #toast{bottom:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" class="home">
+  <div class="bar">
+    <div class="brand"><span id="logo"></span><b style="font-weight:400">HR Tracker</b></div>
+    <div class="search"><span id="mag" style="display:flex"></span><input id="q" type="search" placeholder="Search name" aria-label="Search name" autocomplete="off" enterkeyhint="search"><button class="round" id="clear" aria-label="Clear search" hidden></button><button class="round phone" data-a="reminders" aria-label="Reminders"></button></div>
+    <div class="right"><button class="sync" data-a="retry"></button><button class="round" data-a="reminders" aria-label="Reminders"></button></div>
+  </div>
+  <main id="main"></main>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="ask"></dialog>
+<script>
+{
+const ICON = {"arrow_back":"m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z",
+"badge":"M232-247h239v-14q0-18-9-32t-23-19q-32-11-50-14.5t-35-3.5q-19 0-40.5 4.5T265-312q-15 5-24 19t-9 32v14Zm361-67h120q11 0 18-7t7-18q0-11-7-18t-18-7H593q-11 0-18 7t-7 18q0 11 7 18t18 7Zm-200.5-65.5Q408-395 408-418t-15.5-38.5Q377-472 354-472t-38.5 15.5Q300-441 300-418t15.5 38.5Q331-364 354-364t38.5-15.5ZM593-427h120q11 0 18-7t7-18q0-11-7-18t-18-7H593q-11 0-18 7t-7 18q0 11 7 18t18 7ZM140-80q-24 0-42-18t-18-42v-480q0-24 18-42t42-18h250v-140q0-24 18-42t42-18h60q24 0 42 18t18 42v140h250q24 0 42 18t18 42v480q0 24-18 42t-42 18H140Zm0-60h680v-480H570v30q0 28-18 44t-42 16h-60q-24 0-42-16t-18-44v-30H140v480Zm310-450h60v-230h-60v230Zm30 210Z",
+"calendar_today":"M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z",
+"check":"m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z",
+"check_circle":"m421-389-98-98q-9-9-22-9t-23 10q-9 9-9 22t9 22l122 123q9 9 21 9t21-9l239-239q10-10 10-23t-10-23q-10-9-23.5-8.5T635-603L421-389Zm59 309q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z",
+"close":"M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z",
+"cloud_done":"m413-360-80-80q-8-8-20.5-7.5T292-439q-8 8-8 20.5t8 20.5l99 98q9 9 21 9t21-9l189-189q8-8 8-20t-8-20q-8-8-20-8t-20 8L413-360ZM251-160q-88 0-149.5-61.5T40-371q0-78 50-137t127-71q20-97 94-158.5T482-799q112 0 189 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-149.5 63T267-522h-19q-62 0-105 43.5T100-371q0 63 44 107t107 44Zm229-260Z",
+"content_copy":"M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z",
+"delete":"M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-11q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h158q0-13 8.63-21.5 8.62-8.5 21.37-8.5h204q12.75 0 21.38 8.62Q612-822.75 612-810h158q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-11v570q0 24.75-17.62 42.37Q723.75-120 699-120H261Zm438-630H261v570h438v-570ZM418.5-274.63q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63Zm166 0q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63ZM261-750v570-570Z",
+"edit":"M180-180h44l472-471-44-44-472 471v44Zm-30 60q-13 0-21.5-8.5T120-150v-73q0-12 5-23.5t13-19.5l557-556q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L266-138q-8 8-19.5 13t-23.5 5h-73Zm629-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z",
+"error":"M503.5-289.48q9.5-9.48 9.5-23.5t-9.48-23.52q-9.48-9.5-23.5-9.5t-23.52 9.48q-9.5 9.48-9.5 23.5t9.48 23.52q9.48 9.5 23.5 9.5t23.52-9.48Zm1-152.15q8.5-8.62 8.5-21.37v-193q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v193q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z",
+"help":"M511-258.03q11-11.03 11-27T510.97-312q-11.03-11-27-11T457-311.97q-11 11.03-11 27T457.03-258q11.03 11 27 11T511-258.03ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Zm2.77-180Q513-660 536-641.5q23 18.5 23 47.2 0 26.3-15.65 45.73Q527.7-529.14 508-512q-23 19-40 42.38-17 23.39-17 52.62 0 11 8.4 17.5T479-393q12 0 19.88-8 7.87-8 10.12-20 3-21 16-38t30.23-30.78Q580-510 596-537q16-27 16-58.61 0-50.39-37.5-83.89T485.55-713Q450-713 417-698t-54 44q-7 10-6.5 21.5t9.47 18.5q11.41 8 23.65 5 12.23-3 20.38-14 12.75-17.9 31.88-27.45Q461-660 482.77-660Z",
+"mail":"M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm680-525L496-473q-4 2-7.5 3.5T480-468q-5 0-8.5-1.5T464-473L140-685v465h680v-465ZM480-522l336-218H145l335 218ZM140-685v7-39.32.73V-740v23-.91V-678v-7 465-465Z",
+"medical_services":"M450-370v90q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63 8.5-8.62 8.5-21.37v-90h90q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5h-90v-90q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v90h-90q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5h90ZM140-80q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h180v-100q0-24 18-42t42-18h200q24 0 42 18t18 42v100h180q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm0-60h680v-520H140v520Zm240-580h200v-100H380v100ZM140-140v-520 520Z",
+"notifications":"M190-200q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h50v-304q0-84 49.5-150.5T420-798v-22q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v22q81 17 130.5 83.5T720-564v304h50q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm290-302Zm0 422q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM300-260h360v-304q0-75-52.5-127.5T480-744q-75 0-127.5 52.5T300-564v304Z",
+"person_add":"M730-530H630q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h100v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H790v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-100Zm-478 7q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM40-220v-34q0-35 17.5-63.5T108-360q75-33 133.34-46.5t118.5-13.5Q420-420 478-406.5T611-360q33 15 51 43t18 63v34q0 24.75-17.62 42.37Q644.75-160 620-160H100q-24.75 0-42.37-17.63Q40-195.25 40-220Zm60 0h520v-34q0-16-9-30.5T587-306q-71-33-120-43.5T360-360q-58 0-107.5 10.5T132-306q-15 7-23.5 21.5T100-254v34Zm324.5-346.5Q450-592 450-631t-25.5-64.5Q399-721 360-721t-64.5 25.5Q270-670 270-631t25.5 64.5Q321-541 360-541t64.5-25.5ZM360-631Zm0 411Z",
+"picture_as_pdf":"M368-514h48q15.73 0 26.36-10.64Q453-535.28 453-551v-48q0-15.72-10.64-26.36Q431.73-636 416-636h-66q-7.6 0-13.3 5-5.7 5-5.7 13.41v168.18q0 8.41 5.5 13.41t13.5 5q8 0 13-5.7t5-13.3v-64Zm0-37v-48h48v48h-48Zm213 120q15 0 26-10.64 11-10.63 11-26.36v-131q0-15.72-11-26.36Q596-636 581-636h-65q-7.6 0-13.3 5-5.7 5-5.7 13.36v167.28q0 8.36 5.7 13.86T516-431h65Zm-47-37v-131h47v131h-47Zm170-46h32q8 0 13-5.5t5-13.5q0-8-5-13t-13-5h-32v-48h32q8 0 13-5.5t5-13.5q0-8-5-13t-13-5h-50q-7.6 0-13.3 5-5.7 5-5.7 13.41v168.18q0 8.41 5.5 13.41t13.5 5q8 0 13-5.7t5-13.3v-64ZM260-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h560q24 0 42 18t18 42v560q0 24-18 42t-42 18H260Zm0-60h560v-560H260v560ZM140-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h590q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q742.75-80 730-80H140Zm120-740v560-560Z",
+"schedule":"M513-492v-171q0-13-8.5-21.5T483-693q-13 0-21.5 8.5T453-663v183q0 6 2 11t6 10l144 149q9 10 22.5 9.5T650-310q9-9 9-22t-9-22L513-492ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Zm0-400Zm0 340q140 0 240-100t100-240q0-140-100-240T480-820q-140 0-240 100T140-480q0 140 100 240t240 100Z",
+"search":"M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z",
+"share":"M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z",
+"table_chart":"M780-121H180q-24 0-42-18t-18-42v-599q0-24 18-42t42-18h600q24 0 42 18t18 42v599q0 24-18 42t-42 18ZM180-639h600v-141H180v141Zm130 60H180v398h130v-398Zm340 0v398h130v-398H650Zm-60 0H370v398h220v-398Z",
+"travel":"M448-548 178-663q-19.89-9.35-24.44-30.17Q149-714 164.74-730.29L178-744q8-8 17.53-10.5 9.53-2.5 19.47-.5l374 65 133-133q21-21 50.5-21t50.5 21q21 21 21 50.5T823-722L690-589l65 374q2 9.67-.5 19.33Q752-186 744-178l-13.71 12.79Q714-149 693-153.5T663-178L548-448 427-326l23 131q2 8.36-.67 16.3-2.66 7.94-8.5 13.79l-14.16 14.21Q415-139 398.12-141.5 381.24-144 373-159l-74-140-140-74q-15-8.24-17.5-25.12-2.5-16.88 9.2-28.55l14.21-14.16q5.85-5.84 13.79-8.5 7.94-2.67 16.3-.67l131 23 122-121Z",
+"upload_file":"M452-403v171q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63 8.5-8.62 8.5-21.37v-171l61 61q3 3 15-2t22.5-9q10.5-4 14.5-3.5T615-342q9-9 8.5-21t-9.5-21L501-494q-5-5-10.13-7-5.14-2-11-2-5.87 0-10.87 2-5 2-10 7L347-382q-9 9-9 21t9 21.39q9 8.61 21 8.61t21-9l63-63ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const ic = n => `<svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+const LIVE = !!(window.google && google.script && google.script.run);
+const CAN_DOWNLOAD = LIVE || window.top === window;
+const MED = ['Fit', 'Pending', 'Unfit'], EID = ['Active', 'Renewal', 'Not issued'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const BLANK = { name: '', medical: '', eid: '', eidDate: '', passDate: '' };
+const S = { people: [], settings: { on: false, freq: 'weekly', days: 90, eid: true, passport: true, medical: true }, email: '', ready: false, failed: '', view: 'home', filter: '', doc: '', q: '', sel: '', share: false, all: false, draft: { ...BLANK }, imp: null };
+
+// ---------- dates ----------
+const pad = n => String(n).padStart(2, '0');
+const isoOf = (y, m, d) => { const t = new Date(Date.UTC(y, m - 1, d)); return y > 1900 && y < 2200 && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? `${y}-${pad(m)}-${pad(d)}` : null };
+const num = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5 };
+const fromNum = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const today = () => { const t = new Date(); return isoOf(t.getFullYear(), t.getMonth() + 1, t.getDate()) };
+const left = iso => num(iso) - num(today());
+const show = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d} ${MON[m - 1]} ${y}` };
+/** '' = empty, null = not a date. Day comes first: 200327, 20/3/27, 20 Mar 2027, 2027-03-20. */
+function readDate(v) {
+  const t = String(v ?? '').trim(); if (!t) return '';
+  const Y = y => +y < 100 ? 2000 + +y : +y; let m;
+  if (m = t.match(/^(\d\d)(\d\d)(\d\d|\d{4})$/)) return isoOf(Y(m[3]), +m[2], +m[1]);
+  if (m = t.match(/^(\d{4})\D(\d{1,2})\D(\d{1,2})(?:[T ].*)?$/)) return isoOf(+m[1], +m[2], +m[3]);
+  if (m = t.match(/^(\d{1,2})[\s\/.\-]+(\d{1,2})[\s\/.\-]+(\d\d|\d{4})$/)) return isoOf(Y(m[3]), +m[2], +m[1]);
+  if (m = t.match(/^(\d{1,2})[\s\/.\-]*([a-z]{3})[a-z]*[\s\/.,\-]*(\d\d|\d{4})$/i)) { const k = MON.findIndex(x => x.toLowerCase() === m[2].toLowerCase()); return k < 0 ? null : isoOf(Y(m[3]), k + 1, +m[1]) }
+  return null;
+}
+
+// ---------- what needs attention ----------
+function docState(iso, none) {
+  if (none) return { k: 'none', t: 'Not issued', n: 9e6 };
+  if (!iso) return { k: 'miss', t: 'Missing', n: 8e6 };
+  const n = left(iso), ds = x => x === 1 ? '1 day' : x + ' days';
+  if (n < 0) return { k: 'bad', t: `Expired ${ds(-n)} ago`, n };
+  if (n <= S.settings.days) return { k: 'soon', t: n ? ds(n) + ' left' : 'Expires today', n };
+  return { k: 'ok', t: 'Valid', n: 9e6 };
+}
+function look(p) {
+  const e = docState(p.eidDate, p.eid === 'Not issued'), a = docState(p.passDate);
+  const m = p.medical === 'Fit' ? { k: 'ok', t: 'Fit', n: 9e6 } : p.medical ? { k: 'soon', t: p.medical, n: 7e6 } : { k: 'miss', t: 'Missing', n: 8e6 };
+  const all = [['eid', 'Emirates ID', e], ['passport', 'Passport', a], ['medical', 'Medical', m]].filter(x => !S.doc || x[0] === S.doc);
+  const has = f => f === 'medical' ? !!(p.medical && p.medical !== 'Fit') : f === 'missing' ? all.some(x => x[2].k === 'miss') || (!p.eid && (!S.doc || S.doc === 'eid')) : all.some(x => x[0] !== 'medical' && x[2].k === (f === 'expired' ? 'bad' : 'soon'));
+  const pick = S.filter === 'soon' ? all.filter(x => x[0] !== 'medical' && x[2].k === 'soon') : S.filter === 'medical' ? all.filter(x => x[0] === 'medical') : S.filter === 'missing' ? all.filter(x => x[2].k === 'miss') : all;
+  const top = [...(pick.length ? pick : all)].sort((x, y) => x[2].n - y[2].n)[0];
+  return { e, a, m, has, top };
+}
+const TITLE = { expired: 'Expired', soon: 'Expiring soon', medical: 'Medical not cleared', missing: 'Details missing' };
+const DOCS = { '': 'All documents', eid: 'Emirates ID', passport: 'Passport', medical: 'Medical' };
+function listed() {
+  const q = S.q.trim().toLowerCase(); let L = S.people.map(p => ({ p, l: look(p) }));
+  if (q) L = L.filter(x => q.split(/\s+/).every(w => x.p.name.toLowerCase().includes(w)));
+  else { if (S.filter) L = L.filter(x => x.l.has(S.filter)); else if (S.doc) L = L.filter(x => x.l.top[2].n < 9e6) }
+  return L.sort((x, y) => x.l.top[2].n - y.l.top[2].n || x.p.name.localeCompare(y.p.name));
+}
+const people = n => n === 1 ? '1 person' : n + ' people';
+function listTitle(n) {
+  if (S.q.trim()) return n === 1 ? '1 person found' : people(n) + ' found';
+  if (S.filter) return `${TITLE[S.filter]}${S.doc ? ', ' + DOCS[S.doc] : ''}, ${people(n)}`;
+  return S.doc ? `${DOCS[S.doc]}, ${people(n)} to check` : 'Most urgent first';
+}
+
+// ---------- drawing ----------
+const DOT = ['0E11111111110E', '040C040404040E', '0E11010204081F', '1F02040201110E', '02060A121F0202', '1F101E0101110E', '0608101E11110E', '1F010204080808', '0E11110E11110E', '0E11110F01020C'];
+const dots = (n, dark) => { const t = String(n); let o = ''; [...t].forEach((c, i) => { for (let r = 0; r < 7; r++) { const b = parseInt(DOT[c].substr(r * 2, 2), 16); for (let k = 0; k < 5; k++) { const on = b >> (4 - k) & 1; o += `<circle cx="${i * 24 + k * 4 + 2}" cy="${r * 4 + 2}" r="1.6" fill="${dark ? '#fff' : '#16151A'}" opacity="${on ? 1 : .08}"/>` } } }); return `<svg class="dots" viewBox="0 0 ${t.length * 24 - 4} 28" role="img" aria-label="${t}">${o}</svg>` };
+const pill = s => `<span class="pill ${s.k}">${ic({ bad: 'error', soon: 'schedule', miss: 'help', none: 'help', ok: 'check_circle' }[s.k])}${s.t}</span>`;
+const av = p => `<span class="av">${esc([...p.name][0]?.toUpperCase())}</span>`;
+const back = (l = 'Back') => `<button class="round" data-a="home" aria-label="${l}">${ic('arrow_back')}</button>`;
+
+function draw() {
+  const app = $('#app'); app.className = S.view === 'home' ? 'home' : 'sub';
+  $('#clear').hidden = !S.q;
+  $('#main').innerHTML = S.failed ? `<div class="card empty"><h2>Could not open the sheet</h2><p>${esc(S.failed)}</p><button class="btn acc" data-a="load">Try again</button></div>` : { home, form, import: importer, reminders }[S.view]();
+  sync();
+}
+function home() {
+  const L = listed(), T = S.people.map(look), q = S.q.trim(), side = S.share || S.sel;
+  const c = Object.fromEntries(Object.keys(TITLE).map(k => [k, T.filter(l => l.has(k)).length]));
+  const tile = (k, i) => `<button class="tile ${k === 'expired' ? 'dark' : k}" data-a="filter" data-v="${k}" aria-pressed="${S.filter === k}">${S.ready ? dots(c[k], k === 'expired') : '<span class="dots"></span>'}${ic(i)}<b>${TITLE[k]}</b></button>`;
+  const cut = S.all || L.length <= 80 ? L : L.slice(0, 60);
+  const rows = !S.ready ? '<div class="load"></div>'.repeat(5) : L.length ? cut.map(({ p, l }) => `<button class="row${S.sel === p.id ? ' on' : ''}" data-a="open" data-v="${esc(p.id)}"><span class="who">${av(p)}<span>${esc(p.name)}<small class="m">${l.top[1]}</small></span></span><span class="cell d med">${pill(l.m)}</span><span class="cell d">${p.eid === 'Not issued' ? '' : show(p.eidDate) || 'No date'}<br>${pill(l.e)}</span><span class="cell d">${show(p.passDate) || 'No date'}<br>${pill(l.a)}</span><span class="m">${pill({ ...l.top[2], t: l.top[2].k === 'bad' ? 'Expired' : l.top[2].t })}</span></button>`).join('')
+    : q ? `<div class="empty"><p>No one called “${esc(q)}”</p><button class="btn acc" data-a="addq">${ic('person_add')}Add ${esc(q)}</button></div>`
+    : S.people.length ? '<div class="empty"><p>Nobody here. All good.</p></div>'
+    : `<div class="empty"><h2>No staff yet</h2><p>Add one person, or bring in your Excel list.</p><button class="btn" data-a="import">${ic('upload_file')}Import Excel</button></div>`;
+  return `${q ? '' : `<div class="head"><div><h1>Staff documents</h1><small>${S.ready ? people(S.people.length) : 'Opening your list'}<span class="d">, ${show(today())}</span>${LIVE ? '' : '. Made-up staff, nothing is saved'}</small></div><button class="btn" data-a="import">${ic('upload_file')}Import Excel</button></div>
+  <div class="tiles">${tile('expired', 'error')}${tile('soon', 'schedule')}${tile('medical', 'medical_services')}${tile('missing', 'help')}</div>`}
+  <div class="cols${side ? ' two' : ''}"><section class="card"><div class="lh"><h2>${listTitle(L.length)}</h2>${q || side ? '' : `<div class="chips">${Object.entries(DOCS).map(([k, t]) => `<button class="chip" data-a="doc" data-v="${k}" aria-pressed="${S.doc === k}">${ic('check')}${t}</button>`).join('')}</div>`}${L.length ? `<button class="btn plain" data-a="share">${ic('share')}Share list</button>` : ''}</div>
+  ${L.length ? '<div class="th"><span>Name</span><span class="med">Medical</span><span>Emirates ID</span><span>Passport</span></div>' : ''}<div class="rows">${rows}</div>${cut.length < L.length ? `<div class="empty" style="padding:16px"><button class="btn" data-a="all">Show all ${L.length}</button></div>` : ''}</section>${side ? (S.share ? sharing(L) : person()) : ''}</div>
+  <button class="btn acc fab" data-a="add">${ic('person_add')}<span>Add<span class="d"> person</span></span></button>`;
+}
+function person() {
+  const p = S.people.find(x => x.id === S.sel); if (!p) return '';
+  return `<aside class="card pad side"><div class="top"><button class="round phone" data-a="close" aria-label="Back">${ic('arrow_back')}</button><h2>${esc(p.name)}</h2><button class="round d" data-a="close" aria-label="Close">${ic('close')}</button></div>${cards(p)}<div class="pair"><button class="btn ink" data-a="shareone">${ic('share')}Share</button><button class="btn" data-a="edit">${ic('edit')}Edit</button></div></aside>`;
+}
+function cards(p) {
+  const { e, a, m } = look(p), c = (i, t, s, sub) => `<div class="doc${s.k === 'bad' ? ' dark' : ''}">${ic(i)}<div><small>${t}</small><p>${s.t}</p>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
+  return c('badge', 'Emirates ID', e, e.k === 'none' ? '' : [p.eidDate ? 'Expiry date ' + show(p.eidDate) : 'Add the expiry date', p.eid === 'Renewal' ? 'under renewal' : ''].filter(Boolean).join(', ')) + c('travel', 'Passport', a, p.passDate ? 'Expiry date ' + show(p.passDate) : 'Add the expiry date') + c('medical_services', 'Medical', m, p.medical ? '' : 'Add the medical status');
+}
+
+// ---------- sharing ----------
+const line = (p, l) => {
+  const o = [], add = (t, d, s) => { if (s.k === 'bad') o.push(`${t} expired ${show(d)}`); if (s.k === 'soon') o.push(`${t} expires ${show(d)}`); if (s.k === 'miss') o.push(`${t} date missing`) };
+  if (!S.doc || S.doc === 'eid') add('Emirates ID', p.eidDate, l.e); if (!S.doc || S.doc === 'passport') add('passport', p.passDate, l.a);
+  if (!S.doc || S.doc === 'medical') { if (l.m.k === 'soon') o.push('medical ' + p.medical.toLowerCase()); if (l.m.k === 'miss') o.push('medical missing') }
+  return o.join('; ') || 'all valid';
+};
+function shareData(L) {
+  if (S.share === 'one') { const p = S.people.find(x => x.id === S.sel), l = look(p), w = (d, s) => s.k === 'none' ? 'not issued' : !d ? 'date missing' : (s.k === 'bad' ? 'expired ' : 'valid until ') + show(d); return { title: p.name, L: [{ p, l }], text: `${p.name}\nMedical: ${p.medical || 'missing'}\nEmirates ID: ${w(p.eidDate, l.e)}${p.eid === 'Renewal' ? ', under renewal' : ''}\nPassport: ${w(p.passDate, l.a)}` } }
+  const t = S.q.trim() || S.filter || S.doc ? listTitle(L.length) : 'All staff, ' + people(L.length);
+  return { title: t, L, text: `${t}, as of ${show(today())}\n` + L.map(({ p, l }, i) => `${i + 1}. ${p.name}: ${line(p, l)}`).join('\n') };
+}
+function sharing(L) {
+  const d = shareData(L), short = d.text.split('\n'), more = short.length - 9;
+  return `<aside class="card pad side sheet"><div class="top"><h2>Share ${S.share === 'one' ? esc(d.title) : 'list'}</h2><button class="round" data-a="unshare" aria-label="Close">${ic('close')}</button></div><div class="box">${esc((more > 0 ? short.slice(0, 9) : short).join('\n'))}${more > 0 ? `\nand ${more} more` : ''}</div><button class="btn ink" data-a="copy">${ic('content_copy')}Copy message</button>${CAN_DOWNLOAD ? `<div class="pair"><button class="btn" data-a="pdf">${ic('picture_as_pdf')}PDF</button><button class="btn" data-a="xlsx">${ic('table_chart')}Excel</button></div>` : '<small>PDF and Excel buttons appear in the real app. They can’t run in this preview.</small>'}</aside>`;
+}
+
+// ---------- add and edit ----------
+const input = (id, label, v, x = '') => `<div class="f" id="w-${id}"><label for="${id}">${label}</label><div class="in"><input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></div><div class="err" id="e-${id}" role="alert"></div></div>`;
+const dateIn = (id, label, iso) => `<div class="f" id="w-${id}"><label for="${id}">${label}</label><div class="in"><input id="${id}" class="date" value="${show(iso) || esc(iso)}" inputmode="numeric" placeholder="Day month year, like 200327" autocomplete="off"><span class="cal">${ic('calendar_today')}<input type="date" id="${id}-cal" tabindex="-1" aria-label="${label}, pick from calendar" value="${/^\d{4}-/.test(iso) ? iso : ''}"></span></div><div class="err" id="e-${id}" role="alert"></div></div>`;
+const radios = (id, label, opts, v) => `<fieldset class="f"><legend>${label}</legend><div class="chips">${opts.map(o => { const [k, t] = Array.isArray(o) ? o : [o, o]; return `<label class="chip"><input type="radio" id="${id}-${String(k).replace(/\W/g, '')}" name="${id}" value="${k}"${String(v) === String(k) ? ' checked' : ''}>${ic('check')}${t}</label>` }).join('')}</div></fieldset>`;
+function form() {
+  const d = S.draft, ed = !!d.id;
+  return `<div class="head">${back()}<div><h1>${ed ? 'Edit person' : 'Add person'}</h1><small>${ed ? 'Changes save to the sheet' : 'Only the name is required'}</small></div>${ed ? '' : `<button class="btn phone" data-a="import">${ic('upload_file')}Import</button>`}</div>
+  <div class="cols two"><form class="card form" id="person" novalidate>${input('name', 'Name', d.name, 'autocapitalize="words" enterkeyhint="next" maxlength="120"')}${radios('medical', 'Medical status', MED, d.medical)}${radios('eid', 'Emirates ID status', EID, d.eid)}${dateIn('eidDate', 'Emirates ID expiry', d.eidDate)}${dateIn('passDate', 'Passport expiry', d.passDate)}
+  <div class="act"><button class="btn acc">${ic('check')}Save</button><button type="button" class="btn cancel" data-a="cancel">Cancel</button>${ed ? `<button type="button" class="btn del" data-a="delete">${ic('delete')}Delete person</button>` : ''}</div></form>
+  <aside class="card pad side prev" id="prev"></aside></div>`;
+}
+function readForm() {
+  const d = S.draft, r = n => $(`input[name=${n}]:checked`)?.value || '';
+  Object.assign(d, { name: $('#name').value, medical: r('medical'), eid: r('eid') });
+  for (const k of ['eidDate', 'passDate']) { const v = readDate($('#' + k).value); d[k] = v === null ? $('#' + k).value : v }
+  const none = d.eid === 'Not issued'; $('#w-eidDate').hidden = none;
+  const nm = d.name.replace(/\s+/g, ' ').trim(), twin = nm && S.people.find(p => p.id !== d.id && p.name.toLowerCase() === nm.toLowerCase());
+  $('#e-name').innerHTML = twin ? `Already in the list. <button type="button" data-a="open" data-v="${esc(twin.id)}">Open</button> or add something extra, like “${esc(nm)} (Stores)”.` : '';
+  const ok = x => /^\d{4}-\d\d-\d\d$/.test(x) ? x : '';
+  $('#prev').innerHTML = `<div><h2>${esc(nm || 'New person')}</h2><small>How this person will show</small></div>` + cards({ ...d, eidDate: ok(d.eidDate), passDate: ok(d.passDate) });
+}
+function badDate(k, live) {
+  const el = $('#' + k), v = readDate(el.value), bad = v === null;
+  $('#e-' + k).textContent = bad && !live ? 'Type day, month, year. For example 200327.' : ''; $('#w-' + k).classList.toggle('bad', bad && !live);
+  if (v && (!live || /^\d{8}$/.test(el.value.trim()))) { el.value = show(v); $(`#${k}-cal`).value = v } return bad;
+}
+function saveForm() {
+  readForm(); const d = S.draft, none = d.eid === 'Not issued', name = d.name.replace(/\s+/g, ' ').trim();
+  if (!name) { $('#e-name').textContent = 'Type a name first.'; $('#w-name').classList.add('bad'); $('#name').focus(); return }
+  for (const k of ['eidDate', 'passDate']) if (!(none && k === 'eidDate') && badDate(k)) return $('#' + k).focus();
+  readForm(); const isNew = !d.id, p = { id: d.id || uid(), name, medical: d.medical, eid: d.eid, eidDate: none ? '' : d.eidDate, passDate: d.passDate };
+  const i = S.people.findIndex(x => x.id === p.id); i < 0 ? S.people.push(p) : S.people[i] = p;
+  push('savePerson', p); S.draft = { ...BLANK }; go('home', { q: '', sel: isNew ? '' : p.id });
+  toast(`${name} saved`, isNew ? 'Add another' : '', () => go('form'));
+}
+const uid = () => crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+
+// ---------- import ----------
+const FIELDS = [['name', 'Name', /^(full |employee |staff |emp\.? )?names?$|name/i], ['medical', 'Medical status', /medic|fitness|health/i], ['eid', 'Emirates ID status', /(emirates|eid|\bid\b).*stat|stat.*(emirates|eid)/i], ['eidDate', 'Emirates ID expiry', /(emirates|eid|\bid\b).*(exp|valid|date)|exp.*(emirates|eid)/i], ['passDate', 'Passport expiry', /(passport|pp|\bpass).*(exp|valid|date)|exp.*pass/i]];
+const medOf = v => /unfit|not fit|fail/i.test(v) ? 'Unfit' : /pend|progress|wait|due|not/i.test(v) ? 'Pending' : /fit|pass|clear|ok|done|valid|complete/i.test(v) ? 'Fit' : '';
+const eidOf = v => /renew|progress|process|pend/i.test(v) ? 'Renewal' : /not|none|\bno\b/i.test(v) ? 'Not issued' : /activ|valid|issued|ok|yes|expired/i.test(v) ? 'Active' : '';
+function readRows() {
+  const { rows, map, d1904 } = S.imp, have = new Set(S.people.map(p => p.name.toLowerCase())), out = { add: [], skip: [], unread: [], missing: 0 };
+  for (const r of rows) {
+    const g = k => map[k] === '' ? '' : r[map[k]] ?? '', name = String(g('name')).replace(/\s+/g, ' ').trim().slice(0, 120); if (!name) continue;
+    if (have.has(name.toLowerCase())) { out.skip.push(name); continue }
+    let bad = false; const day = k => { const v = g(k); if (typeof v === 'number' && v > 20000 && v < 80000) return fromNum(Math.floor(v) - 25569 + (d1904 ? 1462 : 0)); const x = readDate(v); if (x === null) bad = true; return x || '' };
+    const p = { id: uid(), name, medical: medOf(g('medical')), eid: eidOf(g('eid')), eidDate: day('eidDate'), passDate: day('passDate') };
+    if (bad) out.unread.push(name); if (look(p).has('missing')) out.missing++; out.add.push(p);
+  } return out;
+}
+function importer() {
+  const I = S.imp, h = `<div class="head">${back()}<div><h1>Import Excel</h1><small>Only name, statuses and expiry dates are brought in</small></div></div>`;
+  if (!I?.rows) return `${h}<label class="drop">${ic('upload_file')}<h2>Choose your Excel file</h2><small>.xlsx or .csv. ID numbers and everything else stay in your file.</small><span class="btn acc">Choose file</span><input type="file" id="file" accept=".xlsx,.xlsm,.csv" aria-label="Choose your Excel file"></label><p class="err" role="alert">${esc(I?.error)}</p>`;
+  const r = readRows(), info = (i, t, n, s) => `<div class="doc">${ic(i)}<div><small>${t}</small><p>${people(n)}</p><small>${s}</small></div></div>`, some = a => esc(a.slice(0, 3).join(', ')) + (a.length > 3 ? ` and ${a.length - 3} more` : '');
+  return `${h}<div class="cols two"><section class="card form map"><div class="doc" style="grid-column:1/-1;align-items:center;background:#F4F2EF;border:0">${ic('table_chart')}<div style="flex:1"><b style="font-weight:500;overflow-wrap:anywhere">${esc(I.file)}</b><small>${people(I.rows.length)} found</small></div><button class="btn" data-a="refile">Change</button></div>
+  ${FIELDS.map(([k, t]) => `<div class="f"><label for="map-${k}">${t}</label><div class="in"><select id="map-${k}" data-map="${k}"><option value="">Not in my file</option>${I.head.map((c, i) => `<option value="${i}"${I.map[k] === i ? ' selected' : ''}>${esc(c || 'Column ' + (i + 1))}</option>`).join('')}</select></div></div>`).join('')}</section>
+  <aside class="side" style="position:static"><div class="tile dark" style="box-shadow:none">${dots(r.add.length, true)}<b>Ready to import</b></div>${r.missing ? info('help', 'Details missing', r.missing, 'You can fill these in later') : ''}${r.unread.length ? info('calendar_today', 'Dates not read', r.unread.length, some(r.unread)) : ''}${r.skip.length ? info('check_circle', 'Already in your list', r.skip.length, 'These will be left as they are') : ''}<button class="btn acc" data-a="doimport"${r.add.length ? '' : ' disabled'}>${ic('upload_file')}Import ${people(r.add.length)}</button></aside></div>`;
+}
+async function openFile(f) {
+  try {
+    const { rows, d1904 } = /\.csv$/i.test(f.name) ? { rows: csv(await f.text()) } : /\.xls[xm]$/i.test(f.name) ? await readXlsx(await f.arrayBuffer()) : (() => { throw Error('Please choose an .xlsx or .csv file. For an old .xls file, open it in Excel and save it as .xlsx.') })();
+    const score = r => FIELDS.filter(x => r.some(c => typeof c === 'string' && x[2].test(c))).length;
+    let at = 0, best = 0; rows.slice(0, 15).forEach((r, i) => { const s = score(r); if (s > best) { best = s; at = i } });
+    if (!best) throw Error('This file has no heading row. Add headings such as Name and Passport expiry, then try again.');
+    const head = Array.from({ length: Math.max(...rows.map(r => r.length)) }, (_, i) => String(rows[at][i] ?? '').trim()), used = new Set(), map = {};
+    for (const k of ['eidDate', 'passDate', 'eid', 'medical', 'name']) { const re = FIELDS.find(x => x[0] === k)[2]; let i = k === 'name' ? head.findIndex(c => /^(full |employee |staff |emp\.? )?names?$/i.test(c)) : -1; if (i < 0) i = head.findIndex((c, j) => !used.has(j) && re.test(c)); map[k] = i < 0 ? '' : i; if (i >= 0) used.add(i) }
+    S.imp = { file: f.name, head, map, d1904, rows: rows.slice(at + 1).filter(r => r.some(c => c !== '' && c != null)) };
+  } catch (e) { S.imp = { error: e.message || 'This file could not be read.' } } draw();
+}
+function csv(t) {
+  t = t.replace(/^\uFEFF/, ''); const sep = (t.split('\n')[0].match(/;/g) || []).length > (t.split('\n')[0].match(/,/g) || []).length ? ';' : ','; const R = [[]]; let c = '', q = false;
+  for (let i = 0; i < t.length; i++) { const x = t[i]; if (q) { if (x === '"') { if (t[i + 1] === '"') { c += '"'; i++ } else q = false } else c += x } else if (x === '"') q = true; else if (x === sep) { R.at(-1).push(c); c = '' } else if (x === '\n') { R.at(-1).push(c.replace(/\r$/, '')); c = ''; R.push([]) } else c += x }
+  R.at(-1).push(c); return R;
+}
+async function readXlsx(buf) {
+  const v = new DataView(buf), u = new Uint8Array(buf), td = new TextDecoder(); let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw Error('This file could not be read. If it has a password, remove the password first.');
+  const Z = {}; let o = v.getUint32(e + 16, true); for (let n = v.getUint16(e + 10, true); n--;) { const nl = v.getUint16(o + 28, true); Z[td.decode(u.subarray(o + 46, o + 46 + nl))] = [v.getUint16(o + 10, true), v.getUint32(o + 20, true), v.getUint32(o + 42, true)]; o += 46 + nl + v.getUint16(o + 30, true) + v.getUint16(o + 32, true) }
+  const xml = async n => { const z = Z[n]; if (!z) return null; const s = z[2] + 30 + v.getUint16(z[2] + 26, true) + v.getUint16(z[2] + 28, true), b = u.subarray(s, s + z[1]); const t = z[0] ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : td.decode(b); return new DOMParser().parseFromString(t, 'text/xml') };
+  const tags = (x, n) => [...x.getElementsByTagNameNS('*', n)], txt = x => tags(x, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+  const wb = await xml('xl/workbook.xml'), rel = await xml('xl/_rels/workbook.xml.rels'); if (!wb) throw Error('This is not an Excel file.');
+  const ss = await xml('xl/sharedStrings.xml'), str = ss ? tags(ss, 'si').map(txt) : [];
+  let best = [];
+  for (const sh of tags(wb, 'sheet')) { // use the tab with the most staff-like headings
+    if ((sh.getAttribute('state') || 'visible') !== 'visible') continue;
+    const id = [...sh.attributes].find(a => a.localName === 'id' && a.prefix)?.value, t = tags(rel, 'Relationship').find(r => r.getAttribute('Id') === id)?.getAttribute('Target'); if (!t) continue;
+    const d = await xml(t[0] === '/' ? t.slice(1) : 'xl/' + t); if (!d) continue;
+    const R = tags(d, 'row').map(r => { const a = []; let k = -1; for (const c of tags(r, 'c')) { const ref = c.getAttribute('r'); k = ref ? [...ref.replace(/\d/g, '')].reduce((n, x) => n * 26 + x.charCodeAt(0) - 64, 0) - 1 : k + 1; const ty = c.getAttribute('t'), val = tags(c, 'v')[0]?.textContent ?? ''; a[k] = ty === 's' ? str[+val] ?? '' : ty === 'inlineStr' ? txt(c) : ty === 'str' || ty === 'd' ? val : ty === 'e' ? '' : val === '' ? '' : +val } return Array.from(a, x => x ?? '') });
+    const sc = R => Math.max(0, ...R.slice(0, 15).map(r => FIELDS.filter(f => r.some(c => typeof c === 'string' && f[2].test(c))).length)) * 1e6 + R.length; if (!best.length || sc(R) > sc(best)) best = R;
+  }
+  if (!best.length) throw Error('This file is empty.'); return { rows: best, d1904: /^(1|true)$/.test(tags(wb, 'workbookPr')[0]?.getAttribute('date1904') || '') };
+}
+
+// ---------- files to share ----------
+const cellsOf = ({ p }) => [p.name, p.medical || 'Missing', p.eid || 'Missing', p.eid === 'Not issued' ? '' : p.eidDate, p.passDate], COLS = ['Name', 'Medical status', 'Emirates ID status', 'Emirates ID expiry', 'Passport expiry'];
+function makeXlsx(L) {
+  const x = s => esc(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''), cell = (v, c, r) => /^\d{4}-\d\d-\d\d$/.test(v) && c > 2 ? `<c r="${'ABCDE'[c]}${r}" s="1"><v>${num(v) + 25569}</v></c>` : `<c r="${'ABCDE'[c]}${r}" t="inlineStr"${r === 1 ? ' s="2"' : ''}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', M = 'http://schemas.openxmlformats.org/', T = 'application/vnd.openxmlformats-officedocument.spreadsheetml.', R = M + 'officeDocument/2006/relationships', rows = [COLS, ...L.map(cellsOf)];
+  return zip({
+    '[Content_Types].xml': `${H}<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${T}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}styles+xml"/></Types>`,
+    '_rels/.rels': `${H}<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="r1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    'xl/workbook.xml': `${H}<workbook xmlns="${M}spreadsheetml/2006/main" xmlns:r="${R}"><sheets><sheet name="Staff" sheetId="1" r:id="r1"/></sheets></workbook>`,
+    'xl/_rels/workbook.xml.rels': `${H}<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="r1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="r2" Type="${R}/styles" Target="styles.xml"/></Relationships>`,
+    'xl/styles.xml': `${H}<styleSheet xmlns="${M}spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd\\ mmm\\ yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf numFmtId="164" xfId="0" applyNumberFormat="1"/><xf fontId="1" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    'xl/worksheets/sheet1.xml': `${H}<worksheet xmlns="${M}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="32" customWidth="1"/><col min="2" max="5" width="20" customWidth="1"/></cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, c) => cell(v, c, i + 1)).join('')}</row>`).join('')}</sheetData></worksheet>`
+  });
+}
+function zip(files) {
+  const te = new TextEncoder(), crcT = Array.from({ length: 256 }, (_, n) => { for (let k = 8; k--;) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n >>> 0 }), parts = [], dir = []; let at = 0, n = 0;
+  const head = (sig, len, w) => { const b = new DataView(new ArrayBuffer(len)); b.setUint32(0, sig, true); for (const [o, s, v] of w) s === 2 ? b.setUint16(o, v, true) : b.setUint32(o, v, true); return new Uint8Array(b.buffer) };
+  for (const [name, t] of Object.entries(files)) {
+    const d = te.encode(t), nm = te.encode(name); let c = -1; for (const b of d) c = crcT[(c ^ b) & 255] ^ c >>> 8; c = (c ^ -1) >>> 0;
+    parts.push(head(0x04034b50, 30, [[4, 2, 20], [12, 2, 33], [14, 4, c], [18, 4, d.length], [22, 4, d.length], [26, 2, nm.length]]), nm, d);
+    dir.push(head(0x02014b50, 46, [[4, 2, 20], [6, 2, 20], [14, 2, 33], [16, 4, c], [20, 4, d.length], [24, 4, d.length], [28, 2, nm.length], [42, 4, at]]), nm); at += 30 + nm.length + d.length; n++;
+  }
+  const size = dir.reduce((s, x) => s + x.length, 0); return new Blob([...parts, ...dir, head(0x06054b50, 22, [[8, 2, n], [10, 2, n], [12, 4, size], [16, 4, at]])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+async function makePdf({ title, L }) {
+  await document.fonts?.ready; const W = 1240, H = 1754, per = 33, pages = [], c = document.createElement('canvas'), g = c.getContext('2d'); c.width = W; c.height = H; const X = [80, 470, 630, 790, 975], F = 'Geist,system-ui,sans-serif';
+  const fit = (t, w) => { t = String(t); if (g.measureText(t).width <= w) return t; while (t && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…' };
+  const total = Math.max(1, Math.ceil(L.length / per));
+  for (let i = 0; i < total; i++) {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#16151A'; g.font = '40px ' + F; g.fillText(fit(title, 1080), 80, 120); g.fillStyle = '#68645F'; g.font = '22px ' + F; g.fillText(`${show(today())}, page ${i + 1} of ${total}`, 80, 160);
+    g.font = '500 20px ' + F; ['Name', 'Medical', 'Emirates ID', 'ID expiry', 'Passport expiry'].forEach((t, k) => g.fillText(t, X[k], 220));
+    L.slice(i * per, i * per + per).forEach((x, r) => { const y = 262 + r * 43; g.fillStyle = '#E2DED9'; g.fillRect(80, y - 29, 1080, 1); cellsOf(x).forEach((v, k) => { const s = k === 3 ? x.l.e : k === 4 ? x.l.a : k === 1 ? x.l.m : null; g.fillStyle = s?.k === 'bad' || s?.k === 'soon' ? '#7A1F3D' : '#16151A'; g.font = (k === 0 || s?.k === 'bad' ? '500 ' : '') + '22px ' + F; g.fillText(fit(k > 2 ? show(v) || (k === 3 && x.p.eid === 'Not issued' ? '' : 'Missing') : v, (X[k + 1] || 1190) - X[k] - 14), X[k], y) }) });
+    pages.push(new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', .85))).arrayBuffer()));
+  }
+  const out = [], off = []; let at = 0; const w = d => { const b = typeof d === 'string' ? new TextEncoder().encode(d) : d; out.push(b); at += b.length }, obj = (n, ...d) => { off[n] = at; w(n + ' 0 obj\n'); d.forEach(w); w('\nendobj\n') };
+  w('%PDF-1.4\n'); obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, `<</Type/Pages/Count ${total}/Kids[${pages.map((_, i) => 3 + i * 3 + ' 0 R').join(' ')}]>>`);
+  pages.forEach((j, i) => { const n = 3 + i * 3, s = 'q 595 0 0 842 0 0 cm /I Do Q'; obj(n, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents ${n + 1} 0 R/Resources<</XObject<</I ${n + 2} 0 R>>>>>>`); obj(n + 1, `<</Length ${s.length}>>stream\n${s}\nendstream`); obj(n + 2, `<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`, j, '\nendstream') });
+  const x = at, N = off.length; w(`xref\n0 ${N}\n0000000000 65535 f \n` + off.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`); return new Blob(out, { type: 'application/pdf' });
+}
+async function give(blob, ext) {
+  const name = `Staff documents ${today()}.${ext}`, f = new File([blob], name, { type: blob.type });
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) try { await navigator.share({ files: [f] }); return } catch (e) { if (e.name === 'AbortError') return }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); toast('File downloaded');
+}
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true } catch { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy') } catch {} a.remove(); return ok }
+}
+
+// ---------- reminders ----------
+function nextMail(f) { const t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate()); if (t.getHours() >= 8) d.setDate(d.getDate() + 1); while (f === 'weekly' && d.getDay() !== 1 || f === 'monthly' && d.getDate() !== 1) d.setDate(d.getDate() + 1); return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }) }
+function reminders() {
+  const s = S.rem ||= { ...S.settings }, t = (k, l, sub = '') => `<label class="tog"><span>${l}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" role="switch" id="r-${k}" data-r="${k}"${s[k] ? ' checked' : ''}></label>`;
+  let ex = 0, so = 0, me = 0; for (const p of S.people) { const n = [s.eid && p.eid !== 'Not issued' && p.eidDate, s.passport && p.passDate].filter(Boolean).map(left); if (n.some(x => x < 0)) ex++; if (n.some(x => x >= 0 && x <= s.days)) so++; if (s.medical && p.medical && p.medical !== 'Fit') me++ }
+  return `<div class="head">${back()}<div><h1>Reminders</h1><small>Get an email before documents expire</small></div></div><div class="cols two"><section class="card pad stack">${t('on', 'Email reminders', S.email ? 'Sent to ' + esc(S.email) : 'Sent to you')}${radios('freq', 'How often', [['daily', 'Every day'], ['weekly', 'Every week'], ['monthly', 'Every month']], s.freq)}${radios('days', 'Warn me before expiry', [[30, '30 days'], [60, '60 days'], [90, '90 days'], [180, '6 months']], s.days)}<div><h2 style="margin-bottom:8px">Include</h2>${t('eid', 'Emirates ID')}${t('passport', 'Passport')}${t('medical', 'Medical')}</div><button class="btn acc" data-a="saverem" style="justify-self:start">${ic('check')}Save</button></section>
+  <aside class="side" style="position:static"><div class="doc dark"><div><small>Next email</small><p>${s.on ? nextMail(s.freq) : 'Off'}</p>${s.on ? '<small>Between 8 and 9 am</small>' : ''}</div></div><div class="box"><b style="font-weight:500">What it will say today</b>\n${ex} expired\n${so} expiring in the next ${s.days} days${s.medical ? `\n${me} medicals not cleared` : ''}</div>${LIVE ? `<button class="btn" data-a="test">${ic('mail')}Send a test email</button>` : '<small>This preview does not send email. The real app does.</small>'}</aside></div>`;
+}
+
+// ---------- saving ----------
+const call = (fn, arg) => LIVE ? new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](arg)) : new Promise(r => setTimeout(() => r(fn === 'getAll' ? demo() : fn === 'saveSettings' ? arg : true), 250));
+const Q = []; let busy = false, stuck = false;
+function push(fn, arg) { Q.push([fn, arg]); flush() }
+async function flush() {
+  if (busy) return; busy = true; stuck = false; sync();
+  while (Q.length) { try { await call(...Q[0]); Q.shift() } catch { stuck = true; break } }
+  busy = false; sync(); if (stuck) toast('Not saved yet. Check your internet.', 'Try again', flush);
+}
+function sync() { const b = $('.sync'); b.classList.toggle('bad', stuck); b.innerHTML = ic(stuck ? 'error' : 'cloud_done') + `<span>${stuck ? 'Not saved. Try again' : busy ? 'Saving' : LIVE ? 'Saved to Google Sheets' : 'Preview with made-up staff'}</span>` }
+async function load() {
+  S.failed = ''; draw();
+  try { const r = await call('getAll'); S.people = r.people.map(p => ({ ...p, medical: MED.includes(p.medical) ? p.medical : medOf(p.medical), eid: EID.includes(p.eid) ? p.eid : eidOf(p.eid) })); Object.assign(S, { settings: r.settings, email: r.email, ready: true }) } catch (e) { S.failed = 'Check your internet, then try again.' } 
+  if (S.view === 'form') { readForm() } else draw();
+}
+
+// ---------- moving around ----------
+function go(view, o = {}) {
+  if (view !== S.view || o.sel || o.share) try { history.pushState({}, '') } catch {}
+  Object.assign(S, { view, sel: '', share: false, all: false }, o); if ('q' in o) $('#q').value = S.q;
+  draw(); scrollTo(0, 0); if (view === 'form') { readForm(); if (!S.draft.id) $('#name').focus() }
+}
+let tt; function toast(t, b, fn) { const e = $('#toast'); e.innerHTML = `<span>${esc(t)}</span>${b ? `<button>${b}</button>` : ''}`; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, b ? 7000 : 3000); if (b) e.querySelector('button').onclick = () => { e.hidden = true; fn() } }
+const A = {
+  home: () => { if (S.draft.id) S.draft = { ...BLANK }; S.imp = S.rem = null; go('home') },
+  cancel: () => { const id = S.draft.id || ''; S.draft = { ...BLANK }; go('home', { sel: id }) },
+  add: () => { if (S.draft.id) S.draft = { ...BLANK }; go('form') },
+  addq: () => { S.draft = { ...BLANK, name: S.q.trim().replace(/(^|\s)\S/g, c => c.toUpperCase()) }; go('form', { q: '' }) },
+  edit: () => { S.draft = { ...S.people.find(p => p.id === S.sel) }; go('form') },
+  open: v => { const y = scrollY; go('home', { sel: v }); scrollTo(0, y) },
+  close: () => { S.sel = ''; draw() }, unshare: () => { S.share = false; draw() },
+  share: () => { const y = scrollY; go('home', { share: 'list' }); scrollTo(0, y) }, shareone: () => { S.share = 'one'; draw() },
+  filter: v => { S.filter = S.filter === v ? '' : v; S.sel = ''; S.share = S.all = false; draw() },
+  doc: v => { S.doc = v; draw() }, all: () => { S.all = true; draw() },
+  import: () => go('import'), refile: () => { S.imp = null; draw() }, reminders: () => { S.rem = null; go('reminders') }, load, retry: () => stuck && flush(),
+  copy: async () => toast(await copy(shareData(listed()).text) ? 'Copied. Paste it in WhatsApp or email.' : 'Could not copy on this phone. Use PDF instead.'),
+  pdf: async () => give(await makePdf(shareData(listed())), 'pdf'), xlsx: () => give(makeXlsx(shareData(listed()).L), 'xlsx'),
+  doimport: () => { const r = readRows(); S.people.push(...r.add); push('addPeople', r.add); S.imp = null; go('home', { filter: '' }); toast(people(r.add.length) + ' imported') },
+  saverem: async () => { const b = $('[data-a=saverem]'); b.disabled = true; try { S.settings = await call('saveSettings', S.rem); S.rem = null; go('home'); toast(S.settings.on ? 'Reminders are on' : 'Reminders are off') } catch { b.disabled = false; toast('Not saved. Check your internet and try again.') } },
+  test: async () => { toast('Sending'); try { await call('sendTestEmail'); toast('Test email sent') } catch { toast('The email could not be sent. Try again later.') } },
+  delete: () => { const p = S.people.find(x => x.id === S.draft.id), d = $('#ask'); d.innerHTML = `<h2>Delete ${esc(p.name)}?</h2><p>They move to the Deleted tab in your sheet.</p><form method="dialog" class="pair"><button class="btn" value="">Keep</button><button class="btn acc" value="y">Delete</button></form>`; d.returnValue = ''; d.onclose = () => { if (d.returnValue !== 'y') return; S.people = S.people.filter(x => x !== p); push('deletePerson', p.id); S.draft = { ...BLANK }; go('home'); toast(p.name + ' deleted', 'Undo', () => { S.people.push(p); push('restorePerson', p.id); draw() }) }; d.showModal() }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && (S.ready || b.dataset.a === 'load' || b.dataset.a === 'add' || b.dataset.a === 'home')) A[b.dataset.a](b.dataset.v) });
+document.addEventListener('submit', e => { if (e.target.id === 'person') { e.preventDefault(); if (S.ready) saveForm(); else toast('Your list is still opening. Try again in a moment.') } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('#person') && e.target.matches('#name,#eidDate')) { e.preventDefault(); (e.target.id === 'name' ? $('#medical-Fit') : $('#passDate')).focus() } if (e.key === 'Escape' && S.view === 'home' && !$('#ask').open) { if (S.share || S.sel) { S.share = false; S.sel = ''; draw() } } });
+document.addEventListener('input', e => { const t = e.target; if (t.id === 'q') { S.q = t.value; if (S.view !== 'home') go('home'); S.sel = ''; S.share = S.all = false; draw() } else if (t.closest('#person')) { if (t.type === 'date' && t.value) { const k = t.id.replace('-cal', ''); $('#' + k).value = show(t.value); badDate(k) } if (t.id === 'name') $('#w-name').classList.remove('bad'); if (t.classList.contains('date')) badDate(t.id, true); readForm() } });
+document.addEventListener('focusout', e => { if (e.target.classList?.contains('date')) { badDate(e.target.id); readForm() } });
+document.addEventListener('focusin', e => { if (e.target.classList?.contains('date')) e.target.select() });
+document.addEventListener('change', e => { const t = e.target; if (t.id === 'file' && t.files[0]) openFile(t.files[0]); else if (t.dataset.map) { S.imp.map[t.dataset.map] = t.value === '' ? '' : +t.value; draw() } else if (S.view === 'reminders') { if (t.dataset.r) S.rem[t.dataset.r] = t.checked; else S.rem[t.name] = t.name === 'days' ? +t.value : t.value; draw(); document.getElementById(t.id)?.focus() } });
+addEventListener('popstate', () => { if (S.share || S.sel) { S.share = false; S.sel = ''; draw() } else if (S.view !== 'home') A.home() });
+addEventListener('beforeunload', e => { if (Q.length) e.preventDefault() });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && stuck) flush() });
+addEventListener('online', () => stuck && flush());
+
+// ---------- made-up staff, used only when the app is not connected to a sheet ----------
+function demo() {
+  const F = 'Ahmed,Priya,Fatima,Joseph,Bilal,Maria,Sunita,Grace,Imran,Deepak,Omar,Anita,Yusuf,Leila,Samuel,Nadia,Rajesh,Elena,Vikram,Amina,Carmen,Hassan,Lina,Peter,Asha,Karim,Divya,Tariq,Rosa'.split(','), G = 'Khan,Nair,Noor,Mathew,Hussain,Santos,Rai,Reyes,Ali,Sharma,Farooq,Joseph,Rahman,Haddad,Thomas,Saleh,Kumar,Cruz,Mahmoud,Aziz,Fernandes,Pillai,Rauf,Menon'.split(',');
+  const t = num(today()); let z = 7; const R = n => (z = (z * 48271) % 2147483647) % n, D = () => fromNum(t + 95 + R(1500));
+  const L = [['Ahmed Khan', 'Fit', 'Renewal', -12, 898], ['Priya Nair', 'Fit', 'Active', 20, 430], ['Fatima Noor', 'Fit', 'Active', 45, 24], ['Joseph Mathew', 'Pending', 'Active', 250, 40], ['Bilal Hussain', 'Fit', 'Active', null, 652]].map(a => ({ name: a[0], medical: a[1], eid: a[2], eidDate: a[3] === null ? '' : fromNum(t + a[3]), passDate: fromNum(t + a[4]) })), seen = new Set(L.map(p => p.name));
+  for (let i = 0; L.length < 624 && i < 672; i++) { const name = F[(i * 131) % 672 % F.length] + ' ' + G[Math.floor((i * 131) % 672 / F.length)]; if (seen.has(name)) continue; seen.add(name); const n = L.length, p = { name, medical: 'Fit', eid: 'Active', eidDate: D(), passDate: D() }; if (n % 57 === 0) { p.eidDate = fromNum(t - 1 - R(11)); p.eid = 'Renewal' } else if (n % 18 === 1) p[n % 2 ? 'passDate' : 'eidDate'] = fromNum(t + 25 + R(64)); else if (n % 83 === 2) p.medical = n % 2 ? 'Pending' : 'Unfit'; else if (n % 45 === 3) p.passDate = ''; L.push(p) }
+  return { people: L.map((p, i) => ({ id: 'demo-person-' + i, ...p })), settings: { on: false, freq: 'weekly', days: 90, eid: true, passport: true, medical: true }, email: '' };
+}
+
+$('#logo').innerHTML = ic('badge'); $('#mag').innerHTML = ic('search'); $('#clear').innerHTML = ic('close'); $('#clear').onclick = () => { S.q = $('#q').value = ''; draw(); $('#q').focus() };
+document.querySelectorAll('.bar [data-a=reminders]').forEach(b => b.innerHTML = ic('notifications'));
+const hot = window.claude?.hot, start = d => { if (d?.view === 'form' && !d.draft?.id) { S.draft = { ...BLANK, ...d.draft }; S.view = 'form' } load() };
+hot?.snapshot?.(() => ({ view: S.view, draft: S.draft })); hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
