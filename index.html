@@ -164,7 +164,7 @@ h1{font-size:24px;line-height:32px}h2{font-size:18px}
 .items,.items.p{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 0;border:0;margin:14px 0 0;padding:0}.items b{font-weight:400}.items span span{display:none}.row:has(.pass.soon,.pass.bad) .items{border-top:1px solid var(--line);padding-top:14px}
 .fab{min-height:48px}
 .head{min-height:44px;padding:0;margin-bottom:20px;gap:12px}.head .tt{justify-content:space-between;flex-wrap:nowrap;align-items:center}.head .cnt{align-self:center;font-size:14px;line-height:20px}
-.nine{grid-template-columns:1fr 1fr;gap:8px}.it1:first-child{grid-column:1/-1}.it1{padding:15px;border-radius:20px}.it1 h2{font-size:14px;line-height:20px;gap:8px}.it1 .i{width:20px;height:20px}.it1 p{font-size:18px;line-height:28px;margin-top:12px}.it1 small{font-size:14px;line-height:20px;margin-top:2px}
+.nine{grid-template-columns:1fr 1fr;gap:8px}.it1{padding:15px;border-radius:20px}.it1 h2{font-size:14px;line-height:20px;gap:8px}.it1 .i{width:20px;height:20px}.it1 p{font-size:18px;line-height:28px;margin-top:12px}.it1 small{font-size:14px;line-height:20px;margin-top:2px}
 .pair.p.p{display:grid!important;margin-top:20px}
 .form{grid-template-columns:minmax(0,1fr);gap:24px;padding:15px 15px 23px}.act{flex-wrap:wrap;margin-top:20px}.act .btn{flex:1 1 100%}.act .acc{position:sticky;bottom:16px}
 .map{grid-template-columns:1fr 1fr;gap:20px 12px}
@@ -186,6 +186,8 @@ h1{font-size:24px;line-height:32px}h2{font-size:18px}
 @media(max-width:1023px){.sum{flex:1 1 100%;margin:4px 0 0}.row.one .cnt{line-height:28px;margin-top:0}}
 @media(min-width:1024px){.row:not(.one) .cnt{position:relative;top:3px}}
 .lh:has(.all) .chips{margin-top:6px}.btn.all{min-height:44px;padding:0 18px 0 14px;font-size:14px;line-height:20px;gap:8px;flex:none;white-space:nowrap}.btn.all .i{width:18px;height:18px}
+@media(min-width:1024px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.tile{display:grid;gap:14px;align-content:start;padding:19px}.nine .it1:first-child{grid-column:1/-1}}
+@media(max-width:1023px){.tile:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;padding-right:14px}}
 </style>
 </head>
 <body>
@@ -209,6 +211,7 @@ h1{font-size:24px;line-height:32px}h2{font-size:18px}
 <script>
 {
 const ICON = {"airplane_ticket":"m479-438-111 31-45-38q-1-1-15-2l-4 1q-7 2-9.5 9t.5 13l47 88q2 5 7.5 7.5t10.5.5l356-98q17-5 25-16t3-28q-5-17-18-23.5t-28.8-2.37L594-469 438.23-620.59Q433-626 426.67-628q-6.34-2-12.67 0l-4.74 1q-13.26 3-17.76 15-4.5 12 1.5 23l86 151ZM140-160q-24.75 0-42.37-17.63Q80-195.25 80-220v-132q0-10.19 5.5-17.59Q91-377 100-380q31-11 48.5-39.5t17.5-60q0-31.5-17.5-60.5T100-580q-9-3-14.5-10.41Q80-597.81 80-608v-132q0-24.75 17.63-42.38Q115.25-800 140-800h680q24.75 0 42.38 17.62Q880-764.75 880-740v520q0 24.75-17.62 42.37Q844.75-160 820-160H140Zm0-60h680v-520H140v109q39 26 62.5 65t23.5 86q0 47-23.5 86T140-329v109Zm340-260Z",
+"approval":"M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-200q0-24 18-42t42-18h520q24 0 42 18t18 42v200q0 24.75-17.62 42.37Q764.75-80 740-80H220Zm50-160h420q21.25 0 35.63-14.32Q740-268.65 740-289.82q0-21.18-14.37-35.68Q711.25-340 690-340H270q-21.25 0-35.62 14.32Q220-311.35 220-290.18q0 21.18 14.38 35.68Q248.75-240 270-240Zm186-194L295-660q-7-10-9.5-21.21-2.5-11.22-.5-22.79 12-76 63-126t132-50q81 0 132 50t63 126q2 11.57-.5 22.79Q672-670 665-660L504-434q-8.67 13-23.83 13Q465-421 456-434Zm24-44 139-202q0-58.33-40.56-99.17Q537.88-820 479.94-820t-98.44 40.83Q341-738.33 341-680l139 202Zm0-171Z",
 "arrow_back":"m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z",
 "arrow_forward":"M686-450H190q-13 0-21.5-8.5T160-480q0-13 8.5-21.5T190-510h496L459-737q-9-9-9-21t9-21q9-9 21-9t21 9l278 278q5 5 7 10t2 11q0 6-2 11t-7 10L501-181q-9 9-21 9t-21-9q-9-9-9-21t9-21l227-227Z",
 "assignment":"M180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h205q5-35 32-57.5t63-22.5q36 0 63 22.5t32 57.5h205q24.75 0 42.38 17.62Q840-804.75 840-780v600q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm0-60h600v-600H180v600Zm130-100h213q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h340q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h340q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm194.5-187.5Q515-818 515-832t-10.5-24.5Q494-867 480-867t-24.5 10.5Q445-846 445-832t10.5 24.5Q466-797 480-797t24.5-10.5ZM180-180v-600 600Z",
@@ -251,11 +254,12 @@ const CAN_DOWNLOAD = LIVE || window.top === window;
 const NAME = 'Shaharzath';
 const MED = ['Fit', 'Pending', 'Unfit'], EID = ['Not issued', 'Issued'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const STEPS = [['mol', 'MOL', ['Not issued', 'Under signature', 'Issued']], ['labour', 'Labour card', ['Not issued', 'Issued']], ['ticket', 'Ticket', ['Not issued', 'Issued', 'Not needed']], ['tawjeeh', 'Tawjeeh', ['Not done', 'Done']], ['joining', 'Joining form', ['Not done', 'Done']], ['health', 'Health insurance', ['Not issued', 'In process', 'Active']]];
-const ITEMS = [['passport', 'Passport'], ['medical', 'Medical', MED], ['eid', 'Emirates ID', EID], ...STEPS], SHORT = { health: 'Insurance' };
+const STEPS = [['mol', 'MOL', ['Not issued', 'Under signature', 'Issued']], ['entry', 'Entry permit', ['Not issued', 'Under process', 'Issued']], ['labour', 'Labour card', ['Not issued', 'Issued']], ['ticket', 'Ticket', ['Not issued', 'Issued', 'Not needed']], ['tawjeeh', 'Tawjeeh', ['Not done', 'Done']], ['joining', 'Joining form', ['Not done', 'Done']], ['health', 'Health insurance', ['Not issued', 'In process', 'Active']]];
+/** Always in this order, everywhere in the app. */
+const ITEMS = ['passport', 'mol', 'entry', 'ticket', 'joining', 'medical', 'tawjeeh', 'labour', 'health', 'eid'].map(k => [['passport', 'Passport'], ['medical', 'Medical', MED], ['eid', 'Emirates ID', EID], ...STEPS].find(x => x[0] === k)), SHORT = { health: 'Insurance' };
 const SORTS = { new: 'Newly added', expiry: 'Expiring next', todo: 'Most to do', name: 'Name A to Z' };
 const FINISHED = ['Fit', 'Issued', 'Not needed', 'Done', 'Active'], DATES = ['passDate', 'ticketDate'];
-const BLANK = { name: '', medical: '', eid: '', passDate: '', mol: '', labour: '', ticket: '', ticketDate: '', tawjeeh: '', joining: '', health: '', added: 0 };
+const BLANK = { name: '', medical: '', eid: '', passDate: '', mol: '', entry: '', labour: '', ticket: '', ticketDate: '', tawjeeh: '', joining: '', health: '', added: 0 };
 const S = { people: [], settings: { on: false, freq: 'weekly', days: 90, passport: true, medical: true }, email: '', ready: false, failed: '', view: 'login', y: 0, item: '', status: '', sort: 'new', q: '', sel: '', share: false, all: false, draft: { ...BLANK }, imp: null };
 
 // ---------- dates ----------
@@ -357,10 +361,10 @@ function home() {
   <div class="rows">${rows}</div>${cut.length < L.length ? `<div class="empty"><button class="btn" data-a="all">Show all ${L.length}</button></div>` : ''}</section>
   <button class="btn acc fab p" data-a="add">${ic('person_add')}Add</button>`;
 }
-const CARD = { passport: 'travel', medical: 'medical_services', eid: 'badge', mol: 'gavel', labour: 'work', ticket: 'airplane_ticket', tawjeeh: 'school', joining: 'assignment', health: 'health_and_safety' };
+const CARD = { passport: 'travel', medical: 'medical_services', eid: 'badge', mol: 'gavel', entry: 'approval', labour: 'work', ticket: 'airplane_ticket', tawjeeh: 'school', joining: 'assignment', health: 'health_and_safety' };
 function person() {
   const p = S.people.find(x => x.id === S.sel); if (!p) return `<div class="head">${back()}<div class="tt"><h1>This person is no longer in the list</h1></div></div>`;
-  const l = look(p), card = ([k, t]) => { const x = l.at[k], d = k === 'passport' ? p.passDate : k === 'ticket' && p.ticket === 'Issued' ? p.ticketDate : ''; return `<div class="it1 ${x.k}${k === 'passport' && /soon|bad/.test(x.k) ? ' fill' : ''}"><h2>${ic(CARD[k])}${t}</h2><p>${x.t}</p>${d ? `<small>${k === 'passport' ? 'Expiry date ' : ''}${show(d)}</small>` : '<small class="d" aria-hidden="true">&nbsp;</small>'}</div>` };
+  const l = look(p), card = ([k, t]) => { const x = l.at[k], d = k === 'passport' ? p.passDate : k === 'ticket' && p.ticket === 'Issued' ? p.ticketDate : ''; return `<div class="it1 ${x.k}${k === 'passport' && /soon|bad/.test(x.k) ? ' fill' : ''}"><h2>${ic(CARD[k])}${t}</h2><p>${x.t}</p>${d ? `<small>${k === 'passport' ? '<span class="d">Expiry date </span>' : ''}${show(d)}</small>` : '<small class="d" aria-hidden="true">&nbsp;</small>'}</div>` };
   const share = `<button class="btn acc" data-a="shareone">${ic('share')}Share</button>`, edit = `<button class="btn" data-a="edit">${ic('edit')}Edit</button>`;
   return `<div class="head">${back()}<div class="tt"><h1>${esc(p.name)}</h1>${count(l)}</div><div class="acts d">${edit}${share}</div></div><div class="nine">${ITEMS.map(card).join('')}</div><div class="pair p">${share}${edit}</div>`;
 }
@@ -423,12 +427,12 @@ function saveForm() {
 const uid = () => crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
 
 // ---------- import ----------
-const FIELDS = [['name', 'Name', /^(full |employee |staff |emp\.? )?names?$|name/i], ['medical', 'Medical status', /^(?!.*insur).*(medic|fitness|health)/i], ['eid', 'Emirates ID status', /(emirates|eid|\bid\b).*stat|stat.*(emirates|eid)/i], ['passDate', 'Passport expiry', /(passport|pp|\bpass).*(exp|valid|date)|exp.*pass/i], ['mol', 'MOL', /\bmol\b|mohre/i], ['labour', 'Labour card', /labou?r(?!.*(contract|exp))/i], ['ticket', 'Ticket', /ticket/i], ['ticketDate', 'Ticket date', /ticket.*date|date.*ticket|travel.*date/i], ['tawjeeh', 'Tawjeeh', /tawj/i], ['joining', 'Joining form', /joining.*(form|stat)/i], ['health', 'Health insurance', /insur/i]];
+const FIELDS = [['name', 'Name', /^(full |employee |staff |emp\.? )?names?$|name/i], ['medical', 'Medical status', /^(?!.*insur).*(medic|fitness|health)/i], ['eid', 'Emirates ID status', /(emirates|eid|\bid\b).*stat|stat.*(emirates|eid)/i], ['passDate', 'Passport expiry', /(passport|pp|\bpass).*(exp|valid|date)|exp.*pass/i], ['mol', 'MOL', /\bmol\b|mohre/i], ['entry', 'Entry permit', /entry(?!.*(\bno\b|num|exp|date))/i], ['labour', 'Labour card', /labou?r(?!.*(contract|exp))/i], ['ticket', 'Ticket', /ticket/i], ['ticketDate', 'Ticket date', /ticket.*date|date.*ticket|travel.*date/i], ['tawjeeh', 'Tawjeeh', /tawj/i], ['joining', 'Joining form', /joining.*(form|stat)/i], ['health', 'Health insurance', /insur/i]];
 const medOf = v => /unfit|not fit|fail/i.test(v) ? 'Unfit' : /pend|progress|wait|due|not/i.test(v) ? 'Pending' : /fit|pass|clear|ok|done|valid|complete/i.test(v) ? 'Fit' : '';
 const eidOf = v => /\bnot?\b|none|renewal|under|progress|process|pend|expired|invalid|inactive/i.test(v) ? 'Not issued' : /activ|valid|issued|renewed|done|ok|yes/i.test(v) ? 'Issued' : '';
 const NO = /\bnot?\b|none|pend|\bun/i, doneOf = v => NO.test(v) ? 'Not done' : /done|yes|complete|submit|ok/i.test(v) ? 'Done' : '';
-const STEP_OF = { mol: v => /sign/i.test(v) ? 'Under signature' : NO.test(v) ? 'Not issued' : /issued|done|yes/i.test(v) ? 'Issued' : '', labour: v => NO.test(v) ? 'Not issued' : /issued|done|yes|active|valid/i.test(v) ? 'Issued' : '', ticket: v => /need|n\/a|requir/i.test(v) ? 'Not needed' : NO.test(v) ? 'Not issued' : /issued|done|yes|book/i.test(v) || typeof v === 'number' || readDate(v) ? 'Issued' : '', tawjeeh: doneOf, joining: doneOf, health: v => /proc|progress|pend|appl/i.test(v) ? 'In process' : NO.test(v) ? 'Not issued' : /activ|issued|done|yes|valid/i.test(v) ? 'Active' : '' };
-const DONE = { mol: 'Issued', labour: 'Issued', ticket: 'Not needed', tawjeeh: 'Done', joining: 'Done', health: 'Active' };
+const STEP_OF = { mol: v => /sign/i.test(v) ? 'Under signature' : NO.test(v) ? 'Not issued' : /issued|done|yes/i.test(v) ? 'Issued' : '', entry: v => /proc|progress|pend|appl/i.test(v) ? 'Under process' : NO.test(v) ? 'Not issued' : /issued|done|yes|valid/i.test(v) ? 'Issued' : '', labour: v => NO.test(v) ? 'Not issued' : /issued|done|yes|active|valid/i.test(v) ? 'Issued' : '', ticket: v => /need|n\/a|requir/i.test(v) ? 'Not needed' : NO.test(v) ? 'Not issued' : /issued|done|yes|book/i.test(v) || typeof v === 'number' || readDate(v) ? 'Issued' : '', tawjeeh: doneOf, joining: doneOf, health: v => /proc|progress|pend|appl/i.test(v) ? 'In process' : NO.test(v) ? 'Not issued' : /activ|issued|done|yes|valid/i.test(v) ? 'Active' : '' };
+const DONE = { mol: 'Issued', entry: 'Issued', labour: 'Issued', ticket: 'Not needed', tawjeeh: 'Done', joining: 'Done', health: 'Active' };
 function readRows() {
   const { rows, map, d1904 } = S.imp, have = new Set(S.people.map(p => p.name.toLowerCase())), out = { add: [], skip: [], unread: [], missing: 0, blank: 0 };
   for (const r of rows) {
@@ -457,7 +461,7 @@ async function openFile(f) {
     let at = 0, best = 0; rows.slice(0, 15).forEach((r, i) => { const s = score(r); if (s > best) { best = s; at = i } });
     if (!best) throw Error('This file has no heading row. Add headings such as Name and Passport expiry, then try again.');
     const head = Array.from({ length: Math.max(...rows.map(r => r.length)) }, (_, i) => String(rows[at][i] ?? '').trim()), used = new Set(), map = {};
-    for (const k of ['ticketDate', 'passDate', 'eid', 'health', 'medical', 'mol', 'labour', 'ticket', 'tawjeeh', 'joining', 'name']) { const re = FIELDS.find(x => x[0] === k)[2]; let i = k === 'name' ? head.findIndex(c => /^(full |employee |staff |emp\.? )?names?$/i.test(c)) : -1; if (i < 0) i = head.findIndex((c, j) => !used.has(j) && re.test(c)); map[k] = i < 0 ? '' : i; if (i >= 0) used.add(i) }
+    for (const k of ['ticketDate', 'passDate', 'eid', 'health', 'medical', 'mol', 'entry', 'labour', 'ticket', 'tawjeeh', 'joining', 'name']) { const re = FIELDS.find(x => x[0] === k)[2]; let i = k === 'name' ? head.findIndex(c => /^(full |employee |staff |emp\.? )?names?$/i.test(c)) : -1; if (i < 0) i = head.findIndex((c, j) => !used.has(j) && re.test(c)); map[k] = i < 0 ? '' : i; if (i >= 0) used.add(i) }
     S.imp = { file: f.name, head, map, d1904, rows: rows.slice(at + 1).filter(r => r.some(c => c !== '' && c != null)) };
   } catch (e) { S.imp = { error: e.message || 'This file could not be read.' } } draw();
 }
@@ -486,9 +490,9 @@ async function readXlsx(buf) {
 }
 
 // ---------- files to share ----------
-const cellsOf = ({ p }) => [p.name, p.medical || 'Not filled', p.eid || 'Not filled', p.passDate, p.mol, p.labour, p.ticket, p.ticketDate, p.tawjeeh, p.joining, p.health], COLS = ['Name', 'Medical status', 'Emirates ID status', 'Passport expiry', 'MOL', 'Labour card', 'Ticket', 'Ticket date', 'Tawjeeh', 'Joining form', 'Health insurance'];
+const cellsOf = ({ p }) => [p.name, p.passDate, p.mol, p.entry, p.ticket, p.ticketDate, p.joining, p.medical || 'Not filled', p.tawjeeh, p.labour, p.health, p.eid || 'Not filled'], COLS = ['Name', 'Passport expiry', 'MOL', 'Entry permit', 'Ticket', 'Ticket date', 'Joining form', 'Medical status', 'Tawjeeh', 'Labour card', 'Health insurance', 'Emirates ID status'];
 function makeXlsx(L) {
-  const x = s => esc(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''), cell = (v, c, r) => /^\d{4}-\d\d-\d\d$/.test(v) && c > 2 ? `<c r="${'ABCDEFGHIJK'[c]}${r}" s="1"><v>${num(v) + 25569}</v></c>` : `<c r="${'ABCDEFGHIJK'[c]}${r}" t="inlineStr"${r === 1 ? ' s="2"' : ''}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  const x = s => esc(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''), cell = (v, c, r) => /^\d{4}-\d\d-\d\d$/.test(v) && c > 0 ? `<c r="${'ABCDEFGHIJKL'[c]}${r}" s="1"><v>${num(v) + 25569}</v></c>` : `<c r="${'ABCDEFGHIJKL'[c]}${r}" t="inlineStr"${r === 1 ? ' s="2"' : ''}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
   const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', M = 'http://schemas.openxmlformats.org/', T = 'application/vnd.openxmlformats-officedocument.spreadsheetml.', R = M + 'officeDocument/2006/relationships', rows = [COLS, ...L.map(cellsOf)];
   return zip({
     '[Content_Types].xml': `${H}<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${T}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}styles+xml"/></Types>`,
@@ -496,7 +500,7 @@ function makeXlsx(L) {
     'xl/workbook.xml': `${H}<workbook xmlns="${M}spreadsheetml/2006/main" xmlns:r="${R}"><sheets><sheet name="Staff" sheetId="1" r:id="r1"/></sheets></workbook>`,
     'xl/_rels/workbook.xml.rels': `${H}<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="r1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="r2" Type="${R}/styles" Target="styles.xml"/></Relationships>`,
     'xl/styles.xml': `${H}<styleSheet xmlns="${M}spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd\\ mmm\\ yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf numFmtId="164" xfId="0" applyNumberFormat="1"/><xf fontId="1" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
-    'xl/worksheets/sheet1.xml': `${H}<worksheet xmlns="${M}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="32" customWidth="1"/><col min="2" max="11" width="20" customWidth="1"/></cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, c) => cell(v, c, i + 1)).join('')}</row>`).join('')}</sheetData></worksheet>`
+    'xl/worksheets/sheet1.xml': `${H}<worksheet xmlns="${M}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="32" customWidth="1"/><col min="2" max="12" width="20" customWidth="1"/></cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, c) => cell(v, c, i + 1)).join('')}</row>`).join('')}</sheetData></worksheet>`
   });
 }
 function zip(files) {
@@ -511,7 +515,7 @@ function zip(files) {
 }
 /** A4 on its side: one row for each person, A to Z, with a column for each of the nine items. */
 async function makePdf({ title, L, it }) {
-  const F = 'Geist,system-ui,sans-serif', K = 1.25, W = 1754, H = 1240, M = 56, ROW = 58, TOP = 214, per = 17, NAME = 292, PASS = 166, w1 = (W - 2 * M - NAME - PASS) / 8;
+  const F = 'Geist,system-ui,sans-serif', K = 1.25, W = 1754, H = 1240, M = 56, ROW = 58, TOP = 214, per = 17, NAME = 256, PASS = 150, w1 = (W - 2 * M - NAME - PASS) / 9;
   await Promise.all(['18px Geist', '500 18px Geist'].map(f => document.fonts?.load(f))).catch(() => {});
   const pages = [], c = document.createElement('canvas'), g = c.getContext('2d'); c.width = Math.round(W * K); c.height = H * K; g.scale(K, K);
   const wide = t => g.measureText(t).width, fit = (t, w) => { if (wide(t) <= w) return t; while (t && wide(t + '…') > w) t = t.slice(0, -1); return t + '…' };
@@ -529,7 +533,7 @@ async function makePdf({ title, L, it }) {
       g.font = '500 18px ' + F; const nm = two(p.name, NAME - 20); nm.forEach((t, k) => text(t, M, nm.length > 1 ? y + 18 + k * 24 : mid, '500 18px', INK));
       ITEMS.forEach(([k], n) => {
         const s = l.at[k], date = k === 'passport' ? show(p.passDate) : s.t, sub = k === 'passport' ? (/soon|bad/.test(s.k) ? s.t : '') : k === 'ticket' && p.ticket === 'Issued' ? show(p.ticketDate) : '';
-        const f = s.k === 'bad' ? '500 18px' : '18px'; g.font = f + ' ' + F; text(fit(date || 'Not filled', (n ? w1 : PASS) - 10), left0(n), sub ? y + 19 : mid, f, TONE[s.k]); if (sub) text(sub, left0(n), y + 41, '15px', k === 'passport' ? TONE[s.k] : SOFT);
+        const f = s.k === 'bad' ? '500 17px' : '17px'; g.font = f + ' ' + F; text(fit(date || 'Not filled', (n ? w1 : PASS) - 10), left0(n), sub ? y + 19 : mid, f, TONE[s.k]); if (sub) text(sub, left0(n), y + 41, '15px', k === 'passport' ? TONE[s.k] : SOFT);
       });
     });
     pages.push(new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', .6))).arrayBuffer()));
@@ -677,7 +681,7 @@ function demo() {
   const L = [['Ahmed Khan', 'Fit', 'Issued', -12], ['Priya Nair', 'Fit', 'Issued', 20], ['Fatima Noor', 'Fit', 'Issued', 24], ['Joseph Mathew', 'Pending', 'Not issued', 40], ['Bilal Hussain', 'Fit', '', 652]].map(a => ({ name: a[0], medical: a[1], eid: a[2], passDate: fromNum(t + a[3]) })), seen = new Set(L.map(p => p.name));
   for (let i = 0; L.length < 624 && i < 672; i++) { const name = F[(i * 131) % 672 % F.length] + ' ' + G[Math.floor((i * 131) % 672 / F.length)]; if (seen.has(name)) continue; seen.add(name); const n = L.length, p = { name, medical: 'Fit', eid: 'Issued', passDate: D() }; if (n % 290 === 0) p.passDate = fromNum(t - 1 - R(11)); else if (n % 18 === 1) p.passDate = fromNum(t + 25 + R(64)); else if (n % 83 === 2) p.medical = n % 2 ? 'Pending' : 'Unfit'; else if (n % 45 === 3) p.passDate = ''; L.push(p) }
   // the newest joiners still have steps left, everyone else is finished
-  L.forEach((p, i) => { const j = i === 3 ? 1 : i % 41 === 5 ? (i - 5) / 41 + 2 : 0; Object.assign(p, j ? { eid: j < 12 ? 'Not issued' : 'Issued', medical: j % 5 === 1 ? 'Pending' : p.medical, mol: ['Not issued', 'Under signature', 'Issued', 'Issued'][j % 4], labour: j % 4 === 3 ? 'Issued' : 'Not issued', ticket: j % 5 ? 'Issued' : 'Not issued', ticketDate: j % 5 ? fromNum(t - 3 - j) : '', tawjeeh: j % 3 ? 'Not done' : 'Done', joining: j % 4 === 1 ? 'Not done' : 'Done', health: ['Not issued', 'In process', 'Active'][j % 3] } : { mol: 'Issued', labour: 'Issued', ticket: 'Not needed', ticketDate: '', tawjeeh: 'Done', joining: 'Done', health: 'Active' }, { added: Date.now() - 864e5 * (j || 60 + i) }) });
+  L.forEach((p, i) => { const j = i === 3 ? 1 : i % 41 === 5 ? (i - 5) / 41 + 2 : 0; Object.assign(p, j ? { eid: j < 12 ? 'Not issued' : 'Issued', medical: j % 5 === 1 ? 'Pending' : p.medical, mol: ['Not issued', 'Under signature', 'Issued', 'Issued'][j % 4], entry: ['Issued', 'Under process', 'Issued', 'Not issued'][j % 4], labour: j % 4 === 3 ? 'Issued' : 'Not issued', ticket: j % 5 ? 'Issued' : 'Not issued', ticketDate: j % 5 ? fromNum(t - 3 - j) : '', tawjeeh: j % 3 ? 'Not done' : 'Done', joining: j % 4 === 1 ? 'Not done' : 'Done', health: ['Not issued', 'In process', 'Active'][j % 3] } : { mol: 'Issued', entry: 'Issued', labour: 'Issued', ticket: 'Not needed', ticketDate: '', tawjeeh: 'Done', joining: 'Done', health: 'Active' }, { added: Date.now() - 864e5 * (j || 60 + i) }) });
   return { people: L.map((p, i) => ({ id: 'demo-person-' + i, ...p })), settings: { on: true, freq: 'weekly', days: 90, passport: true, medical: true }, email: '' };
 }
 
